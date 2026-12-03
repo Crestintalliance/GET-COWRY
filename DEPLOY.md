@@ -4,7 +4,7 @@ Everything runs on [Render](https://render.com) from `render.yaml`:
 
 | Piece | Render service | Address |
 | --- | --- | --- |
-| Website | `cowry-web` (static site) | joincowry.com, www.joincowry.com |
+| Website + web app | `cowry-web` (static site) | joincowry.com, www.joincowry.com, app at joincowry.com/app |
 | Backend API | `cowry-api` (web service, always on) | api.joincowry.com |
 | Database | `cowry-db` (Postgres) | private |
 
@@ -26,6 +26,12 @@ Sign up at render.com with your **business email**, then connect GitHub and allo
 4. Apply. The first deploy takes a few minutes. The API creates its database tables on its own when it starts.
 
 Check: open the `cowry-api` URL Render gives you (`https://cowry-api-xxxx.onrender.com/api/health`), which should show `{"ok":true}`.
+
+### The web app at /app
+
+`cowry-web` also builds the phone app's web version into `/app`, so joincowry.com/app is the same app as on iPhone and Android: on a computer it shows as a phone-sized panel, and people can add it to their home screen. Buyers who pay there return to their order in the app.
+
+The old `cowry-app` preview service is no longer in `render.yaml`. If it exists in your Render dashboard, delete it (Settings → Delete Service).
 
 ## 3. Point joincowry.com at Render
 

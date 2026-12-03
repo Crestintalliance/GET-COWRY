@@ -1,0 +1,15 @@
+{
+  "name": "JoinCowry · Travel eSIMs",
+  "short_name": "JoinCowry",
+  "description": "Travel eSIMs for Africa, the Caribbean, Latin America and beyond.",
+  "id": "/app/",
+  "start_url": "/app/",
+  "scope": "/app/",
+  "display": "standalone",
+  "theme_color": "#06281C",
+  "background_color": "#06281C",
+  "icons": [
+    { "src": "/app/icon-192.png", "type": "image/png", "sizes": "192x192" },
+    { "src": "/app/icon-512.png", "type": "image/png", "sizes": "512x512" }
+  ]
+}

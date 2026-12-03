@@ -70,6 +70,7 @@ const en = {
   },
   esims: { title: "My eSIMs", empty: "eSIMs you buy on this phone appear here.", shop: "Find an eSIM" },
   dest: { esim: "eSIM", guide: "Guide" },
+  web: { tagline: "Travel eSIMs for Africa, the Caribbean, Latin America and beyond.", desktop: "On a computer? Buy here, then scan the QR code with your phone to install.", home: "joincowry.com" },
   guide: {
     eat: "Eat", do: "Do", go: "Go",
     picks: "Our picks",
@@ -191,6 +192,7 @@ const fr: Dict = {
   },
   esims: { title: "Mes eSIM", empty: "Les eSIM achetées sur ce téléphone apparaissent ici.", shop: "Trouver une eSIM" },
   dest: { esim: "eSIM", guide: "Guide" },
+  web: { tagline: "Des eSIM de voyage pour l'Afrique, les Caraïbes, l'Amérique latine et au-delà.", desktop: "Sur ordinateur ? Achetez ici, puis scannez le code QR avec votre téléphone pour l'installer.", home: "joincowry.com" },
   guide: {
     eat: "Manger", do: "Faire", go: "Visiter",
     picks: "Nos coups de cœur",
@@ -311,6 +313,7 @@ const es: Dict = {
   },
   esims: { title: "Mis eSIM", empty: "Las eSIM que compres en este teléfono aparecen aquí.", shop: "Buscar una eSIM" },
   dest: { esim: "eSIM", guide: "Guía" },
+  web: { tagline: "eSIM de viaje para África, el Caribe, América Latina y más.", desktop: "¿En una computadora? Compra aquí y escanea el código QR con tu teléfono para instalarla.", home: "joincowry.com" },
   guide: {
     eat: "Comer", do: "Hacer", go: "Visitar",
     picks: "Nuestras recomendaciones",
@@ -431,6 +434,7 @@ const pt: Dict = {
   },
   esims: { title: "Meus eSIMs", empty: "Os eSIMs comprados neste celular aparecem aqui.", shop: "Encontrar um eSIM" },
   dest: { esim: "eSIM", guide: "Guia" },
+  web: { tagline: "eSIMs de viagem para a África, o Caribe, a América Latina e além.", desktop: "No computador? Compre aqui e escaneie o QR code com o celular para instalar.", home: "joincowry.com" },
   guide: {
     eat: "Comer", do: "Fazer", go: "Visitar",
     picks: "Nossas dicas",
@@ -551,6 +555,7 @@ const de: Dict = {
   },
   esims: { title: "Meine eSIMs", empty: "eSIMs, die du auf diesem Handy kaufst, erscheinen hier.", shop: "eSIM finden" },
   dest: { esim: "eSIM", guide: "Guide" },
+  web: { tagline: "Reise-eSIMs für Afrika, die Karibik, Lateinamerika und darüber hinaus.", desktop: "Am Computer? Hier kaufen, dann den QR-Code mit dem Handy scannen und installieren.", home: "joincowry.com" },
   guide: {
     eat: "Essen", do: "Erleben", go: "Entdecken",
     picks: "Unsere Tipps",

@@ -103,7 +103,8 @@ export const api = {
       const g = groupPlans(r.plans, r.global ?? []);
       return [...g.country, ...g.global, ...g.unlimited];
     }),
-  checkout: (body: { countryCode: string; planCode: string; email: string; locale: string }) =>
+  /** returnTo "app": after Stripe, come back to joincowry.com/app instead of the website's order page. */
+  checkout: (body: { countryCode: string; planCode: string; email: string; locale: string; returnTo?: "app" }) =>
     request<{ orderId: string; token: string; checkoutUrl: string }>("/api/checkout", {
       method: "POST",
       body: JSON.stringify(body),

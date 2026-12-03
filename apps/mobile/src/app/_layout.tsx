@@ -1,6 +1,7 @@
 import { Stack } from "expo-router";
 import { StatusBar } from "expo-status-bar";
 import { LangProvider } from "@/lib/i18n";
+import { WebFrame } from "@/components/WebFrame";
 import { colors } from "@/lib/theme";
 import { TripProvider } from "@/lib/trip";
 
@@ -9,6 +10,7 @@ export default function RootLayout() {
     <LangProvider>
       <TripProvider>
       <StatusBar style="light" />
+      <WebFrame>
       <Stack
         screenOptions={{
           headerStyle: { backgroundColor: colors.night },
@@ -23,6 +25,7 @@ export default function RootLayout() {
         <Stack.Screen name="trip" options={{ title: "" }} />
         <Stack.Screen name="order/[id]" options={{ title: "" }} />
       </Stack>
+      </WebFrame>
       </TripProvider>
     </LangProvider>
   );

@@ -14,11 +14,17 @@ export function helpHref(): string {
   return n ? `https://wa.me/${n.replace(/\D/g, "")}` : "mailto:hello@joincowry.com";
 }
 
+/** The cowry shell's "teeth" along its opening (same mark as the app icon). */
+const SHELL_TEETH = [[16.85, 10.30], [17.11, 13.30], [17.67, 16.42], [18.33, 19.58], [18.89, 22.70], [19.15, 25.70]] as const;
+
 export function Logo({ size = 34 }: { size?: number }) {
   return (
     <svg width={size} height={size} viewBox="0 0 36 36" aria-hidden="true">
       <ellipse cx="18" cy="18" rx="12" ry="16" fill="#B8F35A" />
       <path d="M18 5 C 14 12, 22 24, 18 31" stroke="#06281C" strokeWidth="2.5" fill="none" strokeLinecap="round" />
+      {SHELL_TEETH.map(([x, y]) => (
+        <line key={y} x1={x - 1.6} y1={y} x2={x + 1.6} y2={y} stroke="#06281C" strokeWidth="1" strokeLinecap="round" />
+      ))}
     </svg>
   );
 }
@@ -48,9 +54,10 @@ export function LangLayout() {
             <Link to={`/${lang}/countries`}>{t.nav.destinations}</Link>
             <Link to={`/${lang}/install`}>{t.nav.how}</Link>
             <a href={helpHref()}>{t.nav.help}</a>
-            <Link to={{ pathname: `/${lang}`, hash: "app" }} className="nav-app">
+            {/* The app itself, running in the browser (built from apps/mobile). */}
+            <a href="/app" className="nav-app">
               {t.nav.app}
-            </Link>
+            </a>
             <label className="lang-select">
               <span className="sr-only">{t.nav.language}</span>
               <select value={lang} onChange={(e) => navigate(pathFor(e.target.value as Lang))}>

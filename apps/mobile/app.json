@@ -26,7 +26,11 @@
     "web": {
       "favicon": "./assets/favicon.png",
       "bundler": "metro",
-      "output": "single"
+      "output": "single",
+      "name": "JoinCowry",
+      "shortName": "JoinCowry",
+      "themeColor": "#06281C",
+      "backgroundColor": "#06281C"
     },
     "plugins": [
       "expo-router",
@@ -37,10 +41,15 @@
     "backgroundColor": "#06281C",
     "extra": {
       "apiUrl": "https://cowry-api.onrender.com",
-      "webUrl": "https://joincowry.com"
+      "webUrl": "https://joincowry.com",
+      "eas": {
+        "projectId": "8584d9b8-2db8-45ec-a8bc-e2c4b863e724"
+      }
     },
     "experiments": {
-      "typedRoutes": true
-    }
+      "typedRoutes": true,
+      "baseUrl": "/app"
+    },
+    "owner": "crestintalliance"
   }
 }

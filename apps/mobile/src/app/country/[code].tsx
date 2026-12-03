@@ -9,6 +9,7 @@ import { api, type Plan } from "@/lib/api";
 import { countryName, useLang } from "@/lib/i18n";
 import { saveEsim } from "@/lib/store";
 import { colors } from "@/lib/theme";
+import { goTo, isWeb } from "@/lib/web";
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -43,7 +44,13 @@ export default function CountryScreen() {
     setError(null);
     setBusy(true);
     try {
-      const res = await api.checkout({ countryCode: code, planCode: plan.planCode, email: email.trim(), locale: lang });
+      const res = await api.checkout({
+        countryCode: code,
+        planCode: plan.planCode,
+        email: email.trim(),
+        locale: lang,
+        ...(isWeb ? { returnTo: "app" as const } : {}),
+      });
       await saveEsim({
         orderId: res.orderId,
         token: res.token,
@@ -55,6 +62,8 @@ export default function CountryScreen() {
         validityDays: plan.validityDays,
         createdAt: new Date().toISOString(),
       });
+      // In a browser, Stripe's page opens in this tab and sends the buyer back to the order screen.
+      if (isWeb) return goTo(res.checkoutUrl);
       // The order screen polls for the eSIM while Stripe's page is open, and is there when it closes.
       router.replace({ pathname: "/order/[id]", params: { id: res.orderId } });
       await WebBrowser.openBrowserAsync(res.checkoutUrl, { presentationStyle: WebBrowser.WebBrowserPresentationStyle.FORM_SHEET });
