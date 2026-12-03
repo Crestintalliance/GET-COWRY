@@ -5,7 +5,7 @@ import { CatalogService } from "../src/catalog.js";
 import type { Notifier } from "../src/notify.js";
 import { MemoryOrderRepository } from "../src/orders/memoryRepo.js";
 import { OrderService } from "../src/orders/service.js";
-import { DevPayments } from "../src/payments.js";
+import { DevPayments, type PaymentProvider } from "../src/payments.js";
 import { MockSupplier } from "../src/suppliers/mock.js";
 import { MemorySuggestionRepository } from "../src/guides/suggestions.js";
 import type { SupplierAdapter, SupplierId } from "../src/suppliers/types.js";
@@ -113,6 +113,29 @@ describe("checkout and fulfillment", () => {
     await request(app).post(`/api/dev/orders/${orderId}/pay`);
     expect((await repo.get(orderId))!.status).toBe("fulfillment_failed");
     expect(notifier.fulfillmentFailed).toHaveBeenCalledTimes(1);
+  });
+
+  it("sends web app buyers back to /app after payment", async () => {
+    const repo = new MemoryOrderRepository();
+    const supplier = new MockSupplier();
+    const catalog = new CatalogService(supplier, { minProfitCents: 400, minMarkup: 1.25 });
+    const payments = new DevPayments("http://web.test");
+    const spy = vi.spyOn(payments as PaymentProvider, "createCheckout");
+    const notifier: Notifier = { esimReady: vi.fn(async () => {}), fulfillmentFailed: vi.fn(async () => {}) };
+    const orders = new OrderService(repo, catalog, new Map([[supplier.id, supplier]]), payments, notifier, "http://web.test");
+    const app = createApp({ catalog, orders, payments, devPayments: true, suggestions: new MemorySuggestionRepository() });
+
+    const res = await request(app)
+      .post("/api/checkout")
+      .send({ countryCode: "gn", planCode: "GN-5GB-30D", email: "awa@example.com", returnTo: "app" });
+    expect(res.status).toBe(201);
+    expect(spy.mock.calls[0]![1]).toEqual({
+      success: `http://web.test/app/order/${res.body.orderId}?token=${res.body.token}`,
+      cancel: "http://web.test/app/country/gn",
+    });
+
+    await request(app).post("/api/checkout").send({ countryCode: "gn", planCode: "GN-5GB-30D", email: "awa@example.com", locale: "fr" });
+    expect(spy.mock.calls[1]![1]!.success).toMatch(/^http:\/\/web\.test\/fr\/order\//);
   });
 
   it("validates checkout input", async () => {

@@ -7,7 +7,8 @@ import QRCode from "react-native-qrcode-svg";
 import { Button, Card, s } from "@/components/ui";
 import { api, installLink, parseLpa, type OrderView } from "@/lib/api";
 import { countryName, formatData, useLang } from "@/lib/i18n";
-import { findEsim, type SavedEsim } from "@/lib/store";
+import { findEsim, saveEsim, type SavedEsim } from "@/lib/store";
+import { deviceOS, goTo, isWeb } from "@/lib/web";
 import { colors } from "@/lib/theme";
 
 const POLL_MS = 3000;
@@ -39,15 +40,37 @@ function CopyRow({ label, value }: { label: string; value: string }) {
 }
 
 export default function OrderScreen() {
-  const { id } = useLocalSearchParams<{ id: string }>();
+  // token is in the link Stripe sends web buyers back with, so the order opens on any device.
+  const { id, token } = useLocalSearchParams<{ id: string; token?: string }>();
   const { lang, t } = useLang();
   const [saved, setSaved] = useState<SavedEsim | null | undefined>(undefined);
   const [order, setOrder] = useState<OrderView | null>(null);
   const [error, setError] = useState(false);
 
   useEffect(() => {
-    findEsim(id).then((e) => setSaved(e ?? null));
-  }, [id]);
+    (async () => {
+      const found = await findEsim(id);
+      if (found || !token) return setSaved(found ?? null);
+      // Not bought on this device: remember it so it shows under My eSIMs.
+      try {
+        const o = await api.order(id, token);
+        const e: SavedEsim = {
+          orderId: id,
+          token,
+          countryCode: o.countryCode,
+          countryName: o.countryCode,
+          planName: o.planName,
+          dataBytes: o.dataBytes,
+          validityDays: o.validityDays,
+          createdAt: new Date().toISOString(),
+        };
+        await saveEsim(e);
+        setSaved(e);
+      } catch {
+        setSaved(null);
+      }
+    })();
+  }, [id, token]);
 
   useEffect(() => {
     if (!saved) return;
@@ -84,7 +107,7 @@ export default function OrderScreen() {
   const lpa = order?.esim?.activationCode ?? null;
   const parts = lpa ? parseLpa(lpa) : null;
   const title = saved ? `${countryName(saved.countryCode, saved.countryName, lang)} · ${(saved.dataBytes ? formatData(saved.dataBytes) : saved.planName)}` : t.order.title;
-  const canInstall = Platform.OS === "ios" || Platform.OS === "android";
+  const os = deviceOS();
 
   return (
     <ScrollView contentContainerStyle={{ padding: 20, gap: 16, paddingBottom: 40 }}>
@@ -106,14 +129,14 @@ export default function OrderScreen() {
       </Card>
 
       {order?.status === "awaiting_payment" && saved?.checkoutUrl && (
-        <Button label={t.order.finishPayment} onPress={() => WebBrowser.openBrowserAsync(saved.checkoutUrl!)} />
+        <Button label={t.order.finishPayment} onPress={() => (isWeb ? goTo(saved.checkoutUrl!) : WebBrowser.openBrowserAsync(saved.checkoutUrl!))} />
       )}
 
       {order?.status === "fulfilled" && lpa && (
         <View style={{ gap: 16 }}>
-          {canInstall && (
+          {os && (
             <View style={{ gap: 8 }}>
-              <Button label={t.order.install} onPress={() => Linking.openURL(installLink(Platform.OS === "ios" ? "ios" : "android", lpa))} />
+              <Button label={t.order.install} onPress={() => Linking.openURL(installLink(os, lpa))} />
               <Text style={s.small}>{t.order.installHint}</Text>
             </View>
           )}

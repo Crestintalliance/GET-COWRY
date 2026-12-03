@@ -27,7 +27,7 @@ services:
       - key: PUBLIC_WEB_URL
         value: https://joincowry.com
       - key: CORS_EXTRA_ORIGINS
-        value: https://www.joincowry.com,https://cowry-web.onrender.com,https://cowry-app.onrender.com
+        value: https://www.joincowry.com,https://cowry-web.onrender.com
       - key: DATABASE_URL
         fromDatabase:
           name: cowry-db
@@ -57,11 +57,12 @@ services:
       - key: PRICE_MIN_MARKUP
         value: "1.25"
 
-  # Website: joincowry.com and www.joincowry.com
+  # Website: joincowry.com and www.joincowry.com, with the app itself at joincowry.com/app
   - type: web
     name: cowry-web
     runtime: static
-    buildCommand: corepack enable && pnpm install --frozen-lockfile --prod=false && pnpm --filter @cowry/web build
+    # Builds the website, then the Expo app's web version into dist/app.
+    buildCommand: corepack enable && pnpm install --frozen-lockfile --prod=false && pnpm --filter @cowry/web build && cd apps/mobile && npm ci && npx expo export --platform web --output-dir ../web/dist/app
     staticPublishPath: apps/web/dist
     envVars:
       - key: NODE_VERSION
@@ -71,7 +72,14 @@ services:
       - key: VITE_WHATSAPP_NUMBER
         sync: false
     routes:
-      # Single-page app: every path loads index.html, React decides what to show.
+      # The app at /app: every /app path loads the app's index.html (rules apply in order).
+      - type: rewrite
+        source: /app
+        destination: /app/index.html
+      - type: rewrite
+        source: /app/*
+        destination: /app/index.html
+      # Website: every other path loads the site's index.html, React decides what to show.
       - type: rewrite
         source: /*
         destination: /index.html
@@ -82,17 +90,3 @@ services:
       - path: /*
         name: Referrer-Policy
         value: strict-origin-when-cross-origin
-
-  # Phone app preview in the browser: cowry-app.onrender.com (the real apps ship through the App Store and Google Play)
-  - type: web
-    name: cowry-app
-    runtime: static
-    buildCommand: cd apps/mobile && npm ci && npx expo export --platform web
-    staticPublishPath: apps/mobile/dist
-    envVars:
-      - key: NODE_VERSION
-        value: "22"
-    routes:
-      - type: rewrite
-        source: /*
-        destination: /index.html

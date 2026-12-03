@@ -26,7 +26,11 @@
     "web": {
       "favicon": "./assets/favicon.png",
       "bundler": "metro",
-      "output": "single"
+      "output": "single",
+      "name": "JoinCowry",
+      "shortName": "JoinCowry",
+      "themeColor": "#06281C",
+      "backgroundColor": "#06281C"
     },
     "plugins": [
       "expo-router",
@@ -40,7 +44,8 @@
       "webUrl": "https://joincowry.com"
     },
     "experiments": {
-      "typedRoutes": true
+      "typedRoutes": true,
+      "baseUrl": "/app"
     }
   }
 }

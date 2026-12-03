@@ -19,6 +19,8 @@ export interface StartCheckoutInput {
   planCode: string;
   email: string;
   locale: Locale;
+  /** Where Stripe sends the buyer afterwards: the website's order page, or the web app at /app. */
+  returnTo?: "site" | "app";
 }
 
 export class OrderService {
@@ -52,11 +54,18 @@ export class OrderService {
       currency: "usd",
     });
 
-    const base = `${this.webUrl}/${order.locale}/order/${order.id}?token=${order.publicToken}`;
-    const session = await this.payments.createCheckout(order, {
-      success: base,
-      cancel: `${this.webUrl}/${order.locale}/countries/${order.countryCode.toLowerCase()}`,
-    });
+    const cc = order.countryCode.toLowerCase();
+    const urls =
+      input.returnTo === "app"
+        ? {
+            success: `${this.webUrl}/app/order/${order.id}?token=${order.publicToken}`,
+            cancel: `${this.webUrl}/app/country/${cc}`,
+          }
+        : {
+            success: `${this.webUrl}/${order.locale}/order/${order.id}?token=${order.publicToken}`,
+            cancel: `${this.webUrl}/${order.locale}/countries/${cc}`,
+          };
+    const session = await this.payments.createCheckout(order, urls);
     await this.repo.update(order.id, { stripeSessionId: session.sessionId });
     return { orderId: order.id, token: order.publicToken, checkoutUrl: session.url };
   }

@@ -71,8 +71,12 @@ export class StripePayments implements PaymentProvider {
 export class DevPayments implements PaymentProvider {
   constructor(private readonly webUrl: string) {}
 
-  async createCheckout(order: Order): Promise<CheckoutSession> {
-    return { sessionId: `dev_${order.id}`, url: `${this.webUrl}/dev-pay?order=${order.id}&token=${order.publicToken}&lang=${order.locale}` };
+  async createCheckout(order: Order, urls: { success: string; cancel: string }): Promise<CheckoutSession> {
+    const next = encodeURIComponent(urls.success);
+    return {
+      sessionId: `dev_${order.id}`,
+      url: `${this.webUrl}/dev-pay?order=${order.id}&token=${order.publicToken}&lang=${order.locale}&next=${next}`,
+    };
   }
 
   parseWebhook(): PaymentEvent {

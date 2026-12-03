@@ -60,6 +60,10 @@ export function DevPay() {
     setBusy(true);
     try {
       await api.devPay(id);
+      // Buyers from the web app at /app go back there, like Stripe's success link.
+      const next = params.get("next");
+      const url = next ? new URL(next, window.location.href) : null;
+      if (url && url.origin === window.location.origin) return window.location.assign(url.href);
       navigate(`/${lang}/order/${id}?token=${encodeURIComponent(token)}`);
     } catch {
       setError(true);

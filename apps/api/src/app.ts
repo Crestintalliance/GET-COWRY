@@ -68,6 +68,8 @@ const CheckoutBody = z.object({
   planCode: z.string().min(1).max(100),
   email: z.string().email().max(254),
   locale: z.enum(["en", "fr", "es", "pt", "de"]).default("en"),
+  /** "app": the buyer is in the web app at /app, so Stripe sends them back there. */
+  returnTo: z.enum(["site", "app"]).default("site"),
 });
 
 const CountryParam = z.string().regex(/^[A-Za-z]{2}$/);

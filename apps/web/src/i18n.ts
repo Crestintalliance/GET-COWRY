@@ -11,7 +11,7 @@ export function isLang(v: string | undefined): v is Lang {
 }
 
 const en = {
-  nav: { destinations: "Destinations", how: "How it works", help: "Help", app: "Get the app", language: "Language" },
+  nav: { destinations: "Destinations", how: "How it works", help: "Help", app: "Open the app", language: "Language" },
   getApp: { title: "Get the JoinCowry app", body: "Your eSIMs, trip checklist and local guides, all in your pocket. Coming soon to iPhone and Android.", soon: "Coming soon" },
   hero: {
     pill: "Travel eSIMs for 200+ destinations",
@@ -128,7 +128,7 @@ const en = {
 export type Dict = typeof en;
 
 const fr: Dict = {
-  nav: { destinations: "Destinations", how: "Comment ça marche", help: "Aide", app: "L’app", language: "Langue" },
+  nav: { destinations: "Destinations", how: "Comment ça marche", help: "Aide", app: "Ouvrir l’app", language: "Langue" },
   getApp: { title: "Téléchargez l'app JoinCowry", body: "Vos eSIM, votre checklist de voyage et des guides locaux, toujours dans votre poche. Bientôt sur iPhone et Android.", soon: "Bientôt" },
   hero: {
     pill: "eSIM de voyage pour plus de 200 destinations",
@@ -244,7 +244,7 @@ const fr: Dict = {
 
 
 const es: Dict = {
-  nav: { destinations: "Destinos", how: "Cómo funciona", help: "Ayuda", app: "La app", language: "Idioma" },
+  nav: { destinations: "Destinos", how: "Cómo funciona", help: "Ayuda", app: "Abrir la app", language: "Idioma" },
   getApp: { title: "Descarga la app JoinCowry", body: "Tus eSIM, la lista de tu viaje y guías locales, siempre en tu bolsillo. Muy pronto en iPhone y Android.", soon: "Muy pronto" },
   hero: {
     pill: "eSIM de viaje para más de 200 destinos",
@@ -359,7 +359,7 @@ const es: Dict = {
 };
 
 const pt: Dict = {
-  nav: { destinations: "Destinos", how: "Como funciona", help: "Ajuda", app: "O app", language: "Idioma" },
+  nav: { destinations: "Destinos", how: "Como funciona", help: "Ajuda", app: "Abrir o app", language: "Idioma" },
   getApp: { title: "Baixe o app JoinCowry", body: "Seus eSIMs, o checklist da viagem e guias locais, sempre no seu bolso. Em breve no iPhone e Android.", soon: "Em breve" },
   hero: {
     pill: "eSIM de viagem para mais de 200 destinos",
@@ -474,7 +474,7 @@ const pt: Dict = {
 };
 
 const de: Dict = {
-  nav: { destinations: "Reiseziele", how: "So funktioniert's", help: "Hilfe", app: "Die App", language: "Sprache" },
+  nav: { destinations: "Reiseziele", how: "So funktioniert's", help: "Hilfe", app: "App öffnen", language: "Sprache" },
   getApp: { title: "Hol dir die JoinCowry-App", body: "Deine eSIMs, Reise-Checkliste und lokale Guides immer dabei. Bald für iPhone und Android.", soon: "Bald verfügbar" },
   hero: {
     pill: "Reise-eSIMs für über 200 Reiseziele",
