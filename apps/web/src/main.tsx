@@ -1,3 +1,6 @@
+// Fonts are served from joincowry.com itself, not Google Fonts: no visitor data goes to Google (GDPR).
+import "@fontsource-variable/fraunces/opsz.css";
+import "@fontsource-variable/sora";
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { createBrowserRouter, Navigate, RouterProvider } from "react-router-dom";
